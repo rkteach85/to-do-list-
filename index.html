@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TASKS — Do It.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <p class="label">Today's Tasks</p>
+    <h1>Do<span>.</span><br>It<span>.</span></h1>
+    <p class="stats" id="stats">No tasks yet — add one below</p>
+  </header>
+
+  <!-- Add Panel -->
+  <div class="add-panel">
+    <p class="add-panel-title">+ New Task</p>
+    <input type="text" class="input-main" id="task-input" placeholder="What needs to be done?" maxlength="200" autocomplete="off"/>
+    <div class="add-meta">
+      <div class="priority-wrap">
+        <select class="meta-select" id="priority-select">
+          <option value="none">No Priority</option>
+          <option value="high">🔴 High</option>
+          <option value="medium" selected>🟡 Medium</option>
+          <option value="low">🔵 Low</option>
+        </select>
+      </div>
+      <input type="date" class="meta-date" id="due-date"/>
+    </div>
+    <div class="add-actions">
+      <button class="btn btn-ghost" id="clear-input-btn">Clear</button>
+      <button class="btn btn-primary" id="add-btn">Add Task</button>
+    </div>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-wrap" id="progress-wrap" style="display:none">
+    <div class="progress-label"><span>Completion</span><span id="progress-pct">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="active">Active</button>
+      <button class="filter-btn" data-filter="done">Done</button>
+    </div>
+    <div class="sort-wrap">
+      <select class="sort-select" id="sort-select">
+        <option value="newest">Newest</option>
+        <option value="oldest">Oldest</option>
+        <option value="priority">Priority</option>
+        <option value="due">Due Date</option>
+      </select>
+    </div>
+  </div>
+
+  <ul id="task-list"></ul>
+
+  <div class="bottom-bar">
+    <span id="remaining"></span>
+    <div class="bottom-actions">
+      <button class="link-btn safe" id="mark-all-btn">Mark all done</button>
+      <button class="link-btn" id="clear-done-btn">Clear completed</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Delete Confirm Modal -->
+<div class="modal-backdrop" id="modal" style="display:none">
+  <div class="modal">
+    <h3>Delete Task?</h3>
+    <p>Are you sure you want to delete<br><span class="modal-task" id="modal-task-name"></span>?<br>This cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost btn-sm" id="modal-cancel">Cancel</button>
+      <button class="btn btn-danger-ghost btn-sm" id="modal-confirm">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- Floating Add Button (mobile only) -->
+<button class="fab-add" id="fab-add" style="display:none" title="Add task">＋</button>
+
+ <script src="index.js"></script>
+</body>
+</html>
